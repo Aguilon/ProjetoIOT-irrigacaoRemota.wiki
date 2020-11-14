@@ -20,35 +20,43 @@ Bem vindo ao projeto ao projeto "Utilizando Arduino: Irrigação remota" onde ve
 > * Adaptador J4 fêmea
 > * Planta
 
-### Descrição
+### Descrição dos itens que serão utilizados
 
 ![node](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/node.png)
+
 **NodeMCU esp8266:** Essa é certamente a “peça” mais importante do nosso projeto, custando cerca de R$ 35,00 no Mercado Livre, ela ficará responsável por receber a voltagem do sensor de umidade e realizar os cálculos, tendo assim a umidade percentual. Ele ficará responsável também por enviar o sinal através de uma conexão wifi e um broker por meio do protocolo MQTT. Além disso ficará responsável por enviar esse sinal para o Arduino, que enviará o sinal para o modulo relé. Nessa parte de acionar o rele, seria possível acionar diretamente do NodeMCU, mas como o rele e de 5V e o NodeMCU é de 3,3V, não seria possível ativar o relé sem o uso de um adaptador. 
  
 ![arduino](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/uno.png)
-Arduino UNO: O Arduino UNO é uma placa barata para ser adquirida, custando em torno de R$ 60,00 nas plataformas online de vendas mais populares em território nacional. Mesmo tendo um baixo poder de processamento, é o ideal para o projeto, por ser uma das mais populares, e consequentemente mais fácil de encontrar, ser mais barata, além de já ser muito conhecida por minha parte. Devido a facilidade de implementação do NodeMCU ao protocolo MQTT me fez deixar o Arduino UNO como secundário, utilizando-o apenas para ativar o relé que ativara a válvula solenoide, motivos já explicados no tópico acima.
+
+**Arduino UNO:** O Arduino UNO é uma placa barata para ser adquirida, custando em torno de R$ 60,00 nas plataformas online de vendas mais populares em território nacional. Mesmo tendo um baixo poder de processamento, é o ideal para o projeto, por ser uma das mais populares, e consequentemente mais fácil de encontrar, ser mais barata, além de já ser muito conhecida por minha parte. Devido a facilidade de implementação do NodeMCU ao protocolo MQTT me fez deixar o Arduino UNO como secundário, utilizando-o apenas para ativar o relé que ativara a válvula solenoide, motivos já explicados no tópico acima.
 
 ![Sensor de umidade](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/senso.png)
-Sensor de umidade e temperatura – Para medir a temperatura, deveremos utilizar um sensor como o da imagem, ele serve tanto como sensor de temperatura como de umidade, se encaixando perfeitamente no projeto proposto, além de ser uma das opções mais baratas que encontrei.
+
+**Sensor de umidade e temperatura –** Para medir a temperatura, deveremos utilizar um sensor como o da imagem, ele serve tanto como sensor de temperatura como de umidade, se encaixando perfeitamente no projeto proposto, além de ser uma das opções mais baratas que encontrei.
 
 ![Válvula Solenoide](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/image.png)
 
 **Válvula solenoide –** Custando cerca de R$ 30,00, essa válvula serve para controlar o fluxo de água, sendo acionado sempre que o software julgar necessário.
 
 ![Modulo rele 5V](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/rele.png)
-Modulo relés - Este módulo atuará abrindo e fechando a válvula solenoide citada acima, recebendo comandos do Arduino UNO para que possa ser feita a passagem de água apenas quando necessário. Optei pela menorzinha por ser mais barata e cumprir muito bem nossas necessidades.
 
-![fonte energia](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/fonte.png)
-Fontes de energia – Como seria necessárias duas fontes de energia, utilizei uma bateria externa que já tinha em casa para alimentar o Arduino (lembrando que você pode também adquirir alguma bateria que seja de no mínimo 5V) e uma fonte que adquiri para alimentar a válvula solenoide. 
+**Modulo rele -** Este módulo atuará abrindo e fechando a válvula solenoide citada acima, recebendo comandos do Arduino UNO para que possa ser feita a passagem de água apenas quando necessário. Optei pela menorzinha por ser mais barata e cumprir muito bem nossas necessidades.
 
-![jumper](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/jumper.png)
-Jumper Femea-Femea e Jumper Femea-Macho - Esse será um grande facilitador do nosso projeto, é opcional, porém sua utilização facilita significativamente o nosso trabalho para a montagem. Como já possuem entradas que se encaixam com a imensa maioria das peças que utilizaremos aqui, não precisaremos nos preocupar com solda e temos certeza de que os fios ficarão bem presos
+![fonte energia](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/fonte.jpg)
 
-![j4 adaptador](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/j4.png)
-Adaptador J4 fêmea: Será responsável por receber a energia por parte da fonte e distribui-la de maneira que possamos utilizar em nosso projeto.
+**Fontes de energia –** Como seria necessárias duas fontes de energia, utilizei uma bateria externa que já tinha em casa para alimentar o Arduino (lembrando que você pode também adquirir alguma bateria que seja de no mínimo 5V) e uma fonte que adquiri para alimentar a válvula solenoide. 
+
+![jumper](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/jumper.jpg)
+
+**Jumper Femea-Femea e Jumper Femea-Macho -** Esse será um grande facilitador do nosso projeto, é opcional, porém sua utilização facilita significativamente o nosso trabalho para a montagem. Como já possuem entradas que se encaixam com a imensa maioria das peças que utilizaremos aqui, não precisaremos nos preocupar com solda e temos certeza de que os fios ficarão bem presos
+
+![j4 adaptador](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/j4.jpg)
+
+**Adaptador J4 fêmea:** Será responsável por receber a energia por parte da fonte e distribui-la de maneira que possamos utilizar em nosso projeto.
 
 Além desses itens, temos outros que certamente você possuirá em sua casa, como a mangueira (fique atento ao encaixe da válvula solenoide) e a planta que será irrigada.
 
+***
 ### Como realizar as ligações
 No fim, termos as seguintes ligações:
 
@@ -60,6 +68,8 @@ Já no Arduino UNO, será responsável por emitir o sinal de 5V ara o Módulo re
 
 Fique atento a esta ultima parte, caso opte por um módulo rele de 3V, a utilização do Arduino UNO se torna dispensável, já que nesse esquema ativar o rele será sua única função, então você poderá conectar diretamente no NodeMCU e mudar apenas algumas coisinhas no código que será passado. Ao inves de emitir um sinal qualquer para o Arduino, nesse local você deverá enviar a voltagem recebida pelo sensor onde o sensor de umidade estiver alocado, e já realizar a fórmula para conversão e esse sinal se tornar a umidade relativa do solo, logo após, deveremos enviar esse valor pelo nosso tópico no MQTT (será tratado mais a frente).
 
+
+***
 ### Códigos
 
 *_Os códigos completos estão disponíveis nos seguintes links_*
@@ -94,6 +104,8 @@ No LOOP, realizaremos a leitura do pino A0, que apenas conterá algum sinal caso
 
 ![Parte 2 do código Arduino](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/codigo_04.png) 
 
+
+***
 ### Protocolo MQTT
 
 Agora chegamos em uma parte bem interessante, graças a conexão a internet e ao broker configurado mais acima, agora será possível enviar notificações via protocolo MQTT. Como podemos ver no código, temos dois tópicos diferentes, o "oicAguilon/molhado" que será responsável por emitir um alerta sempre que a válvula solenoide for ativada, e o tópico "oicAguilon/umidade", sendo esse responsável por enviar periodicamente a umidade que consta na planta.
