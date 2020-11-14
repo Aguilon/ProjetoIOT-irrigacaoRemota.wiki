@@ -117,20 +117,25 @@ Para iniciar a comunicação, você deverá instalar o Node-RED, disponível no 
 Após instalado, você deverá ir no prompt de comando e digitar: Node-RED. Em seguida, no seu navegador abra o seguinte link: "http://localhost:1880/" e você terá acesso a página de criação dos comandos.
 
 No final do projeto você deverá ter uma tela similar a esta:
+
 ![Final console](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/Console_node_red.png)
 
 De inicio, você deverá escolher dois nós do tipo "MQTT IN" e configura-los da seguinte maneira:
+
 ![servidor](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/configura%C3%A7%C3%A3o%20servidor.png)
 
 O seu servidor deverá ser configurando contendo seu broker, e cada um dos criados deverá ter o tópico selecionado no código, no nosso caso temos dois: "oicAguilon/molhado" e "oicAguilon/umidade". Depois deveremos conectar um nó do tipo Json para poder converter o Json recebido em String.
 
 Já o nó "function", será responsável por pegar os valores recebidos e formatar a mensagem da maneira que queremos enviar no e-mail do usuário. Deveremos seguir o exemplo do primeiro nó:
+
 ![Função converter texto](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/Funcao_01.png)
 
 Por fim, teremos o grande responsável por comunicar o destinatário por e-mail. Esse nó é bem complicado, primeiro você terá que ir nas configurações do seu e-mail e verificar se é possível receber mensagens do tipo SMTP. Em seguida, você deverá preencher os espaços em branco com seu e-mail, a porta padrão e seu login. 
+
 ![no_email](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/email_SMTP.png)
 
 Agora, as mensagens já chegarão ao nosso e-mail.
+
 ![print email](https://github.com/Aguilon/ProjetoIOT-irrigacaoRemota/blob/main/msg.png)
 
 E após todos esses passos, chegamos a conclusão do projeto.
