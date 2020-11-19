@@ -1,5 +1,7 @@
 # Utilizando Arduíno: Irrigação remota
 
+### Link para vídeo no Youtube: https://youtu.be/sz-PNVuNwcM
+
 ## Apresentação
 
 Bem vindo ao projeto ao projeto "Utilizando Arduino: Irrigação remota" onde veremos uma das maneiras de utilizar o arduino de forma a melhorar nosso dia-a-dia. Resumidamente, o projeto que desenvolveremos ficara com a responsabilidade de, através de um sensor de umidade de solo, realizar a leitura da terra onde estiver inserido, enviar esse sinal através de uma placa e automaticamente abrir a passagem de água, assim molhando a planta. Como complemento, iremos também avisar quando essa planta for irrigada e de tempos em tempos, notificar o usuário de qual é a umidade relativa da terra em volta de sua planta.
